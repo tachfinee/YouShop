@@ -1,3 +1,8 @@
+<?php
+include __DIR__ . '/categorie/afficher_categorie.php';
+include 'header.php';
+?>
+
 <!-- ========== CATÉGORIES ========== -->
 <section data-page="categories" hidden>
   <h1 class="mb-8 text-3xl font-bold tracking-tight text-slate-900">Gestion des catégories</h1>
@@ -58,3 +63,7 @@
     </form>
   </div>
 </section>
+
+<?php
+include 'footer.php';
+?>

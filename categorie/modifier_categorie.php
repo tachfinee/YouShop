@@ -22,7 +22,8 @@ if(isset($id)){
     
     
 }
-include __DIR__ . '/../backoffice.php#categories';
+
+header ("location: ./../backoffice.php#categorie");
 
 
 ?>
