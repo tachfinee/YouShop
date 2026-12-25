@@ -86,4 +86,4 @@ INSERT INTO contient (produit_id, tag_id) VALUES
 (11, 6),
 (12, 3);
 
-select * from categorie;
+select * from tag;

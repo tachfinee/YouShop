@@ -1,6 +1,7 @@
     <?php
       include __DIR__ . '/produits/afficher_produits.php';
       include 'header.php';
+      include __DIR__ . '/tags/afficher_tags.php';
     ?>
     
     
@@ -9,8 +10,8 @@
       <h1 class="mb-6 text-2xl font-bold">Gestion des produits</h1>
       <div class="flex flex-col gap-6">
 
-        <form id="form-product" class="order-last card space-y-3" method="post" action="" enctype="multipart/form-data" novalidate>
-          <h2 class="form-title font-semibold">Ajouter un produit</h2>
+        <form id="form-product" class="rounded-2xl border-t-4 border-t-blue-600 shadow-md card space-y-3" method="post" action="" enctype="multipart/form-data" novalidate>
+          <h2 class="form-title font-semibold"><?= isset($edit_produit['id']) ? 'Modifier le produit' : 'Ajouter un produit' ?></h2>
           <input type="hidden" name="id">
 
           
@@ -31,7 +32,14 @@
           </div>
           <fieldset class="min-w-0">
             <legend class="label">Tags</legend>
-            <div id="p-tags" class="flex flex-wrap gap-2"></div>
+            <div class="flex flex-wrap gap-2">
+              <?php foreach($all_tags as $one_tag):?>
+            <input type="checkbox" 
+                   name="tags[]" 
+                   value="<?= $one_tag['id']?>">
+            <label class="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm has-checked:bg-indigo-50" for="checkbox1"><?= $one_tag['nom']?></label>
+            <?php endforeach;?>
+            </div>
           </fieldset>
           <div>
             <label class="label" for="p-description">Description *</label>
