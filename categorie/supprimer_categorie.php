@@ -14,5 +14,5 @@ if ($stmt->rowCount() === 0) {
 http_response_code(404);
 exit('Produit introuvable');
 }
-header('Location: ../backoffice.php#categories');
+header('Location: ../categories.php');
 exit;

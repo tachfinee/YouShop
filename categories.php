@@ -4,15 +4,16 @@ include 'header.php';
 ?>
 
 <!-- ========== CATÉGORIES ========== -->
-<section data-page="categories" hidden>
+<section data-page="categories">
   <h1 class="mb-8 text-3xl font-bold tracking-tight text-slate-900">Gestion des catégories</h1>
   <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-    <form id="form-category" class="card space-y-4 rounded-2xl border-t-4 border-t-indigo-600 shadow-md" method="post" action="/categorie/ajout_categorie.php" novalidate>
-      <h2 class="form-title text-lg font-semibold text-slate-900">Ajouter une catégorie</h2>
+    <form id="form-category" class="card space-y-4 rounded-2xl border-t-4 border-t-indigo-600 shadow-md" method="post" action="/categorie/ajout_modifier_categorie.php" novalidate>
+      <h2 class="form-title text-lg font-semibold text-slate-900"><?= isset($edit_categorie['id']) ? 'Modifier la catégorie' : 'Ajouter une catégorie' ?></h2>
       <input type="hidden" name="id">
       <div>
         <label class="label" for="c-name">Nom *</label>
-        <input class="input bg-slate-50 py-2.5 focus:bg-white" id="c-name" name="nom" maxlength="100">
+        <input type="text" name="id" value="<?=$edit_categorie['id'] ?? null ;?>" hidden>
+        <input class="input bg-slate-50 py-2.5 focus:bg-white" id="c-name" name="nom" maxlength="100" value="<?= $edit_categorie['nom'] ?? ''; ?>">
         <p class="error" data-error="name"></p>
       </div>
       <div class="flex gap-2">
@@ -47,7 +48,7 @@ include 'header.php';
       </table>
     </div>
 
-    <form id="form-category" class="card space-y-4 rounded-2xl border-t-4 border-t-amber-500 shadow-md" method="post" action="/categorie/modifier_categorie_action.php" novalidate>
+    <!-- <form id="form-category" class="card space-y-4 rounded-2xl border-t-4 border-t-amber-500 shadow-md" method="post" action="/categorie/modifier_categorie_action.php" novalidate>
       <h2 class="form-title text-lg font-semibold text-slate-900">Modifier une catégorie</h2>
       
       <div>
@@ -60,7 +61,7 @@ include 'header.php';
         <button class="btn-primary flex-1 shadow-sm active:scale-95" type="submit">Enregistrer</button>
         <button class="btn-secondary active:scale-95" type="reset">Annuler</button>
       </div>
-    </form>
+    </form> -->
   </div>
 </section>
 

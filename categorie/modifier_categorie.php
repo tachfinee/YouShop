@@ -23,7 +23,7 @@ if(isset($id)){
     
 }
 
-header ("location: ./../backoffice.php#categorie");
+include "./../categories.php";
 
 
 ?>
