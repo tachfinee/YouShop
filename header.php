@@ -29,10 +29,10 @@
   <aside class="sticky top-0 z-10 bg-slate-900 p-4 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto">
     <p class="mb-4 text-lg font-bold text-white">YouShop <span class="block text-xs font-normal text-slate-400">Backoffice</span></p>
     <nav class="flex gap-1 overflow-x-auto md:flex-col" aria-label="Navigation principale">
-      <a class="nav-link" href="#dashboard">Tableau de bord</a>
-      <a class="nav-link" href="#products">Produits</a>
+      <a class="nav-link" href="backoffice.php">Tableau de bord</a>
+      <a class="nav-link" href="produits.php">Produits</a>
       <a class="nav-link" href="categories.php">Catégories</a>
-      <a class="nav-link" href="#tags">Tags</a>
+      <a class="nav-link" href="tags.php">Tags</a>
     </nav>
   </aside>
 
@@ -41,12 +41,4 @@
     
     <div id="flash" role="status" class="mb-4 hidden rounded-lg border px-4 py-3 text-sm font-medium"></div>
 
-    <!-- ========== TABLEAU DE BORD ========== -->
-    <section id="dashboard">
-      <h1 class="mb-6 text-2xl font-bold">Tableau de bord</h1>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <a href="#products" class="card"><p class="text-sm text-slate-500">Produits</p><p id="count-products" class="text-3xl font-bold">0</p></a>
-        <a href="#categories" class="card"><p class="text-sm text-slate-500">Catégories</p><p id="count-categories" class="text-3xl font-bold">0</p></a>
-        <a href="#tags" class="card"><p class="text-sm text-slate-500">Tags</p><p id="count-tags" class="text-3xl font-bold">0</p></a>
-      </div>
-    </section>
+

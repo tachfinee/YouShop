@@ -1,3 +1,7 @@
+    <?php
+    include 'header.php';
+    ?>
+    
     <!-- ========== TAGS ========== -->
     <section id="tags">
       <h1 class="mb-6 text-2xl font-bold">Gestion des tags</h1>
@@ -23,3 +27,7 @@
         </div>
       </div>
     </section>
+
+    <?php
+    include 'footer.php';
+    ?>

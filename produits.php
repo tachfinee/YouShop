@@ -1,11 +1,19 @@
+    <?php
+      include __DIR__ . '/produits/afficher_produits.php';
+      include 'header.php';
+    ?>
+    
+    
     <!-- ========== PRODUITS ========== -->
     <section id="products">
       <h1 class="mb-6 text-2xl font-bold">Gestion des produits</h1>
-      <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div class="flex flex-col gap-6">
 
-        <form id="form-product" class="card min-w-0 space-y-3" method="post" action="" enctype="multipart/form-data" novalidate>
+        <form id="form-product" class="order-last card space-y-3" method="post" action="" enctype="multipart/form-data" novalidate>
           <h2 class="form-title font-semibold">Ajouter un produit</h2>
           <input type="hidden" name="id">
+
+          
           <div>
             <label class="label" for="p-name">Nom *</label>
             <input class="input" id="p-name" name="name" maxlength="150">
@@ -51,9 +59,52 @@
               <thead class="bg-slate-50">
                 <tr><th class="th">Produit</th><th class="th">Prix</th><th class="th">Catégorie</th><th class="th">Tags</th><th class="th">Actions</th></tr>
               </thead>
-              <tbody id="rows-products" class="divide-y divide-slate-100"></tbody>
+              <tbody id="rows-products" class="divide-y divide-slate-100">
+                <?php foreach($produits as $produit) :?>
+                  <tr>
+                    <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['nom_produit']) ?></td>
+                    <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['prix']) ?> DH</td>
+                    <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['nom_categorie']) ?></td>
+                    <td class="td font-medium text-slate-900">
+
+                        <div class="flex gap-2">
+                        <?php 
+                          $tags=explode(",",$produit['nom_tag']);
+                          foreach($tags as $tag) :
+                        ?>
+                          <span class="inline-flex whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                            <?=$tag;?>
+                          </span>
+                      <?php
+                        endforeach;
+                      ?> 
+                        </div>
+
+                    </td>
+                                <td class="w-px py-3 pl-4 pr-1">
+              <form method="post" action="/categorie/supprimer_categorie.php">
+                <input type="text" name="id" value="<?=$categorie['id'] ?>" hidden>
+                <input type="submit" value="Supprimer" class="cursor-pointer rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 transition hover:bg-red-600 hover:text-white">
+              </form>
+            </td>
+            <td class="w-px py-3 pl-1 pr-4">
+              <form method="get" action="/categorie/modifier_categorie.php">
+                <input type="text" name="id" value="<?=$categorie['id'] ?>" hidden>
+                <input type="submit" value="Modifier" class="cursor-pointer rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-600 hover:text-white">
+              </form>
+
+            </td>
+                  </tr>
+                  <?php endforeach; ?>
+
+
+
+              </tbody>
             </table>
           </div>
         </div>
       </div>
     </section>
+<?php
+    include 'footer.php';
+?>
