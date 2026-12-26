@@ -2,6 +2,7 @@
       include __DIR__ . '/produits/afficher_produits.php';
       include 'header.php';
       include __DIR__ . '/tags/afficher_tags.php';
+      include __DIR__ . '/categorie/afficher_categorie.php';
     ?>
     
     
@@ -10,34 +11,43 @@
       <h1 class="mb-6 text-2xl font-bold">Gestion des produits</h1>
       <div class="flex flex-col gap-6">
 
-        <form id="form-product" class="rounded-2xl border-t-4 border-t-blue-600 shadow-md card space-y-3" method="post" action="" enctype="multipart/form-data" novalidate>
+        <form id="form-product" class="rounded-2xl border-t-4 border-t-blue-600 shadow-md card space-y-3" method="post" action="/produits/ajout_modifier_produits.php" enctype="multipart/form-data">
           <h2 class="form-title font-semibold"><?= isset($edit_produit['id']) ? 'Modifier le produit' : 'Ajouter un produit' ?></h2>
-          <input type="hidden" name="id">
+          <input type="text" name="id" value="<?=$edit_produit['id'] ?? null ;?>" hidden>
 
           
           <div>
             <label class="label" for="p-name">Nom *</label>
-            <input class="input" id="p-name" name="name" maxlength="150">
+            <input class="input" id="p-name" name="nom" maxlength="150">
             <p class="error" data-error="name"></p>
           </div>
           <div>
             <label class="label" for="p-price">Prix (DH) *</label>
-            <input class="input" id="p-price" name="price" type="number" min="0.01" step="0.01">
+            <input class="input" id="p-price" name="prix" type="number" min="0.01" step="0.01">
             <p class="error" data-error="price"></p>
           </div>
           <div>
+            <label class="label" for="p-quantite">Quantité *</label>
+            <input class="input" id="p-quantite" name="quantite" type="number" min="0" step="1" required>
+          </div>
+          <div>
             <label class="label" for="p-category">Catégorie *</label>
-            <select class="input" id="p-category" name="category_id"></select>
+            <select class="input" id="p-category" name="categorie_id">
+            <?php foreach($categories as $categorie): ?>
+              <option value="<?= (int) $categorie['id']?>"><?= $categorie['nom']?></option>
+            
+            <?php endforeach;?>
+            </select>
             <p class="error" data-error="category_id"></p>
           </div>
           <fieldset class="min-w-0">
             <legend class="label">Tags</legend>
             <div class="flex flex-wrap gap-2">
               <?php foreach($all_tags as $one_tag):?>
-            <input type="checkbox" 
-                   name="tags[]" 
-                   value="<?= $one_tag['id']?>">
-            <label class="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm has-checked:bg-indigo-50" for="checkbox1"><?= $one_tag['nom']?></label>
+                      <label class="cursor-pointer select-none rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 transition hover:border-blue-400 has-checked:border-blue-600 has-checked:bg-blue-600 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-300">
+                        <input type="checkbox" name="tags[]" value="<?= (int) $one_tag['id'] ?>" class="sr-only">
+                        <?= htmlspecialchars($one_tag['nom']) ?>
+                      </label>
             <?php endforeach;?>
             </div>
           </fieldset>

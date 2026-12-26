@@ -9,7 +9,7 @@ include 'header.php';
   <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
     <form id="form-category" class="card space-y-4 rounded-2xl border-t-4 border-t-indigo-600 shadow-md" method="post" action="/categorie/ajout_modifier_categorie.php" novalidate>
       <h2 class="form-title text-lg font-semibold text-slate-900"><?= isset($edit_categorie['id']) ? 'Modifier la catégorie' : 'Ajouter une catégorie' ?></h2>
-      <input type="hidden" name="id">
+      <!-- <input type="hidden" name="id"> -->
       <div>
         <label class="label" for="c-name">Nom *</label>
         <input type="text" name="id" value="<?=$edit_categorie['id'] ?? null ;?>" hidden>
