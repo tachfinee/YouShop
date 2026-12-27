@@ -80,7 +80,12 @@
               <tbody id="rows-products" class="divide-y divide-slate-100">
                 <?php foreach($produits as $produit) :?>
                   <tr>
-                    <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['nom_produit']) ?></td>
+                    <td class="td font-medium text-slate-900">
+                      <div class="flex items-center gap-3">
+                          <img src="../assets/images/<?=$produit['image']?>" alt="<?=$produit['image']?>" class="size-12 shrink-0 rounded-lg border border-slate-200 object-cover">
+                          <span class="font-medium"><?= htmlspecialchars($produit['nom_produit']) ?></span>
+                      </div>
+                    </td>
                     <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['prix']) ?> DH</td>
                     <td class="td font-medium text-slate-900"><?= htmlspecialchars($produit['nom_categorie']) ?></td>
                     <td class="td font-medium text-slate-900">

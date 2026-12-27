@@ -1,19 +1,28 @@
 <?php
 require __DIR__ . '/../database.php';
-// require __DIR__ . '/validation_categorie.php';
+require __DIR__ . '/validation_produits.php';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 http_response_code(405);
 exit;
 }
-// $nom = validerCategorie();
+[$nom,$prix,$description,$quantite,$categorie] = validerProduit();
 
-// $sql = 'INSERT INTO categorie (nom)
-// VALUES (?)';
-// $stmt = $pdo->prepare($sql);
-// $stmt->execute([$nom]);
+$produit= [
+    'nom' => $nom,
+    'prix' => $prix,
+    'description' => $description,
+    'quantite' => $quantite,
+    'categorie' => $categorie
+];
+
+var_dump($produit);
 
 
-function addProduit ($pdo){
+
+
+
+
+function addProduit ($pdo,$produit){
 
 
 
@@ -34,9 +43,20 @@ function addProduit ($pdo){
             ) {
 
                 // Execute query
-                $stmt->execute([$_POST['nom'],$_POST['prix'],$target_file,$_POST['description'],$_POST['quantite'],$_POST['categorie_id']]);
+                $stmt->execute([$produit['nom'],$produit['prix'],$filename,$produit['description'],$produit['quantite'],$produit['categorie']]);
             }
 
+
+            $sql_produit_id='SELECT MAX(id) as last_id FROM produit';
+            $produit_id=$pdo->query($sql_produit_id)->fetch();
+
+            foreach($_POST['tags'] as $tag ){
+                    $sql_tag = 'INSERT INTO contient (produit_id,tag_id)
+                    VALUES (?,?)';
+                    $stmt_tag = $pdo->prepare($sql_tag);
+                    $stmt_tag->execute([$produit_id['last_id'],$tag]);
+
+            }
 
 
     
@@ -50,7 +70,7 @@ $stmt->execute([$nom,$_POST['id']]);
 
 
 if (empty($_POST['id'])){
-    addProduit($pdo);
+    addProduit($pdo,$produit);
     
 }
 
@@ -61,4 +81,4 @@ if (!empty($_POST['id'])){
 }
 
 
-// header('Location: ../produits.php');
+header('Location: ../produits.php');
