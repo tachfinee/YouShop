@@ -86,4 +86,14 @@ INSERT INTO contient (produit_id, tag_id) VALUES
 (11, 6),
 (12, 3);
 
-select * from tag;
+
+
+ALTER TABLE contient 
+DROP CONSTRAINT contient_ibfk_1;
+
+ALTER TABLE contient 
+ADD CONSTRAINT contient_ibfk_1 
+FOREIGN KEY (produit_id) REFERENCES produit(id)
+ON DELETE CASCADE;
+
+

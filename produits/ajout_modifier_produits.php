@@ -62,10 +62,34 @@ function addProduit ($pdo,$produit){
     
 }
 
-function updateProduit($pdo,$nom){
-    $sql = 'UPDATE categorie SET nom = ? WHERE id = ?';
+function updateProduit($pdo,$produit){
+    $sql = 'UPDATE produit SET nom = ?,prix=?, image= ?,description= ?,quantite= ?,categorie_id= ? WHERE id = ?';
 $stmt = $pdo->prepare($sql);
-$stmt->execute([$nom,$_POST['id']]);
+
+
+        // File name
+        $filename = $_FILES['image']['name'];
+        // Location
+        $target_file = './../assets/images/'.$filename;
+
+                    if(move_uploaded_file(
+                $_FILES['image']['tmp_name'],
+                $target_file)
+            ) {
+                $stmt->execute([$produit['nom'],$produit['prix'],$filename,$produit['description'],$produit['quantite'],$produit['categorie'],$_POST['id']]);
+            }
+
+
+            $sql_produit_id='SELECT MAX(id) as last_id FROM produit';
+            $produit_id=$pdo->query($sql_produit_id)->fetch();
+
+            foreach($_POST['tags'] as $tag ){
+                    $sql_tag = 'UPDATE contient SET tag_id=? WHERE produit_id= ?';
+                    $stmt_tag = $pdo->prepare($sql_tag);
+                    $stmt_tag->execute([$tag,$produit_id['last_id']]);
+
+            }
+
 }
 
 
@@ -77,7 +101,7 @@ if (empty($_POST['id'])){
 
 
 if (!empty($_POST['id'])){
-    updateProduit($pdo,$nom);
+    updateProduit($pdo,$produit);
 }
 
 

@@ -18,17 +18,17 @@
           
           <div>
             <label class="label" for="p-name">Nom *</label>
-            <input class="input" id="p-name" name="nom" maxlength="150">
+            <input class="input" id="p-name" name="nom" maxlength="150" value="<?= $edit_produit['nom_produit'] ?? ''; ?>">
             <p class="error" data-error="name"></p>
           </div>
           <div>
             <label class="label" for="p-price">Prix (DH) *</label>
-            <input class="input" id="p-price" name="prix" type="number" min="0.01" step="0.01">
+            <input class="input" id="p-price" name="prix" type="number" min="0.01" step="0.01" value="<?= $edit_produit['prix'] ?? ''; ?>">
             <p class="error" data-error="price"></p>
           </div>
           <div>
             <label class="label" for="p-quantite">Quantité *</label>
-            <input class="input" id="p-quantite" name="quantite" type="number" min="0" step="1" required>
+            <input class="input" id="p-quantite" name="quantite" type="number" min="0" step="1" required value="<?= $edit_produit['quantite'] ?? ''; ?>">
           </div>
           <div>
             <label class="label" for="p-category">Catégorie *</label>
@@ -53,11 +53,12 @@
           </fieldset>
           <div>
             <label class="label" for="p-description">Description *</label>
-            <textarea class="input" id="p-description" name="description" rows="4"></textarea>
+            <textarea class="input" id="p-description" name="description" rows="4"><?= $edit_produit['description'] ?? ''?></textarea>
             <p class="error" data-error="description"></p>
           </div>
           <div>
             <label class="label" for="p-image">Image (JPG, PNG ou WebP, 2 Mo max)</label>
+            <img src="../assets/images/<?= $edit_produit['image'] ?? ''?>" alt="Image actuelle" class="size-28 shrink-0 rounded-lg border border-slate-200 object-cover">
             <input class="input" id="p-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
             <p class="error" data-error="image"></p>
           </div>
@@ -105,14 +106,14 @@
 
                     </td>
                                 <td class="w-px py-3 pl-4 pr-1">
-              <form method="post" action="/categorie/supprimer_categorie.php">
-                <input type="text" name="id" value="<?=$categorie['id'] ?>" hidden>
+              <form method="post" action="/produits/supprimer_produits.php">
+                <input type="text" name="id" value="<?= htmlspecialchars($produit['id']) ?>" hidden>
                 <input type="submit" value="Supprimer" class="cursor-pointer rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 transition hover:bg-red-600 hover:text-white">
               </form>
             </td>
             <td class="w-px py-3 pl-1 pr-4">
-              <form method="get" action="/categorie/modifier_categorie.php">
-                <input type="text" name="id" value="<?=$categorie['id'] ?>" hidden>
+              <form method="get" action="/produits/modifier_produits.php">
+                <input type="text" name="id" value="<?=$produit['id'] ?>" hidden>
                 <input type="submit" value="Modifier" class="cursor-pointer rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-600 hover:text-white">
               </form>
 
